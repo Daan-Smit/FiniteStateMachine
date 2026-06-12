@@ -1,0 +1,11 @@
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/bin/Debug/net10.0/Model.deps.json
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/bin/Debug/net10.0/Model.dll
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/bin/Debug/net10.0/Model.pdb
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/obj/Debug/net10.0/Model.GeneratedMSBuildEditorConfig.editorconfig
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/obj/Debug/net10.0/Model.AssemblyInfoInputs.cache
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/obj/Debug/net10.0/Model.AssemblyInfo.cs
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/obj/Debug/net10.0/Model.csproj.CoreCompileInputs.cache
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/obj/Debug/net10.0/Model.dll
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/obj/Debug/net10.0/refint/Model.dll
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/obj/Debug/net10.0/Model.pdb
+/Users/daansmit/Documents/Avans/Leerjaar 3/Blok 12/DPAT1/Eindopdracht/Fsm.Model/Model/obj/Debug/net10.0/ref/Model.dll

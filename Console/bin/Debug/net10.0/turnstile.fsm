@@ -1,0 +1,22 @@
+# Example FSM definition: a simple turnstile.
+# Format: STATE <id> <parent> "<name>" : <type> ;
+#         TRIGGER <id> "<description>" ;
+#         ACTION <id> "<description>" : <type> ;
+#         TRANSITION <id> <source> -> <destination> [<trigger>] ["<guard>"] ;
+
+STATE i        _ "Start"    : INITIAL ;
+STATE locked   _ "Locked"   : SIMPLE ;
+STATE unlocked _ "Unlocked" : SIMPLE ;
+STATE f        _ "End"      : FINAL ;
+
+TRIGGER coin     "coin inserted" ;
+TRIGGER push     "push" ;
+TRIGGER shutdown "shutdown" ;
+
+ACTION lock   "engage lock"   : ENTRY_ACTION ;
+ACTION unlock "release lock"  : ENTRY_ACTION ;
+
+TRANSITION t0 i        -> locked ;
+TRANSITION t1 locked   -> unlocked coin ;
+TRANSITION t2 unlocked -> locked   push ;
+TRANSITION t3 locked   -> f        shutdown ;
