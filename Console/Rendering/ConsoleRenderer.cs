@@ -25,8 +25,7 @@ public class ConsoleRenderer : IDiagramRenderer
         var visitor = new TextRenderVisitor();
         element.Accept(visitor);
 
-        // For a state, also show the transitions touching it so the rendered
-        // part is meaningful on its own (the state with its in/outgoing arrows).
+        // For a state, also draw the transitions touching it.
         if (element is Model.States.State state)
             foreach (var transition in fsm.GetTransitions())
                 if (transition.Source == state || transition.Destination == state)

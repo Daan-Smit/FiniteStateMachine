@@ -4,22 +4,11 @@ using Fsm.Model.Building;
 namespace Fsm.Model.Parsing;
 
 /// <summary>
-/// Director in the Builder pattern.
-///
-/// The parser reads an FSM definition (see appendix A of the assignment) and
-/// orchestrates the construction by calling the <see cref="IFsmBuilder"/> in the
-/// fixed section order: states, triggers, actions, transitions.
-///
-/// The parser deliberately knows nothing about how a <see cref="Fsm"/> is built;
-/// it only recognises lines and forwards the parts as strings to the builder.
-/// This keeps the "how to read text" concern separate from the "how to assemble
-/// the model" concern, and lets the model representation change without touching
-/// the parser (and vice versa).
-///
-/// Pure parse errors (unknown keyword, malformed line, missing ';') throw an
-/// <see cref="FsmParseException"/>. Semantic correctness of the diagram
-/// (determinism, unreachable states, ...) is intentionally NOT checked here;
-/// that is the responsibility of the validators, which run on the built model.
+/// Director in the Builder pattern: recognises lines of an FSM definition and
+/// drives the <see cref="IFsmBuilder"/> in section order (states, triggers,
+/// actions, transitions), without knowing how a <see cref="Fsm"/> is assembled.
+/// Only syntax is checked here (throwing <see cref="FsmParseException"/>);
+/// semantic correctness is left to the validators.
 /// </summary>
 public class FsmParser
 {
@@ -50,17 +39,13 @@ public class FsmParser
         _builder = builder;
     }
 
-    /// <summary>Reads and parses an FSM definition from a file on disk.</summary>
     public Fsm Parse(string filePath)
     {
         string content = File.ReadAllText(filePath);
         return ParseText(content);
     }
 
-    /// <summary>
-    /// Parses an FSM definition from a string. Useful for unit tests so they
-    /// don't need files on disk.
-    /// </summary>
+    /// <summary>Parses an FSM definition from a string (handy for unit tests).</summary>
     public Fsm ParseText(string content)
     {
         _builder.Reset();
@@ -70,7 +55,7 @@ public class FsmParser
         {
             string definition = StripComment(lines[i]).Trim();
             if (definition.Length == 0)
-                continue; // blank or comment-only line
+                continue;
 
             ParseDefinition(definition, lineNumber: i + 1);
         }
@@ -79,9 +64,8 @@ public class FsmParser
     }
 
     /// <summary>
-    /// Removes everything from the first '#' to the end of the line. Per the
-    /// spec a '#' never appears on a line that also contains a definition, and
-    /// names/descriptions are quoted, so a plain split on '#' is safe.
+    /// Strips a trailing '#' comment. The spec guarantees a '#' never shares a
+    /// line with a definition, so a plain split is safe.
     /// </summary>
     private static string StripComment(string line)
     {
@@ -94,7 +78,6 @@ public class FsmParser
         if (!definition.EndsWith(';'))
             throw new FsmParseException(lineNumber, "definition must end with ';'.");
 
-        // Drop the terminating ';' and trim trailing whitespace before it.
         string body = definition[..^1].TrimEnd();
         string keyword = body.Split((char[]?)null, 2, StringSplitOptions.RemoveEmptyEntries)
                              .FirstOrDefault() ?? string.Empty;
@@ -156,8 +139,7 @@ public class FsmParser
             throw new FsmParseException(lineNumber,
                 "expected: TRANSITION <id> <source> -> <destination> [<trigger>] [\"<guard>\"] ;");
 
-        // Optional groups: empty trigger/guard become null so the model layer
-        // can treat them as "absent" rather than "empty string".
+        // Empty trigger/guard become null so the model treats them as absent.
         string? trigger = m.Groups["trigger"].Success && m.Groups["trigger"].Value.Length > 0
             ? m.Groups["trigger"].Value
             : null;

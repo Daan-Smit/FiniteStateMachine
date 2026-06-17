@@ -1,0 +1,16 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Rider / IntelliJ
+.idea/
+*.DotSettings.user
+
+# Visual Studio
+.vs/
+*.user
+
+# Test / coverage results
+[Tt]est[Rr]esults/
+*.coverage
+coverage*.json

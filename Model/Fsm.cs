@@ -7,73 +7,73 @@ namespace Fsm.Model;
 public class Fsm
 {
     public string Name { get; set; } = string.Empty;
-    private Dictionary<string, State> States { get; } = new();
-    private List<Transition> Transitions { get; } = new();
-    private List<Trigger> Triggers { get; } = new();
-    private Dictionary<string, Action> _pendingActions { get; } = new();
 
-    public State? FindState(string id)
+    private readonly Dictionary<string, State> _states = new();
+    private readonly List<Transition> _transitions = new();
+    private readonly List<Trigger> _triggers = new();
+    private readonly Dictionary<string, Action> _pendingActions = new();
+
+    // --- Building up the model -------------------------------------------
+
+    public void AddState(State state)
     {
-        return States.GetValueOrDefault(id);
+        _states[state.Id] = state;
+        state.Parent?.AddChild(state);
     }
-    
-    public void AddAction(Actions.Action action)
+
+    public void AddTrigger(Trigger trigger)
+    {
+        _triggers.Add(trigger);
+    }
+
+    public void AddAction(Action action)
     {
         if (action.ActionType == Actions.ActionType.TransitionAction)
         {
             _pendingActions[action.Id] = action;
             return;
         }
-        State? state = States.GetValueOrDefault(action.Id);
+
+        State? state = _states.GetValueOrDefault(action.Id);
         if (state is SimpleState simpleState)
             simpleState.AddAction(action);
     }
 
     public void AddTransition(string id, string sourceId, string destinationId, string? triggerId, string? guard, string? effectId)
     {
-        State source = States[sourceId];
-        State destination = States[destinationId];
-        Trigger? trigger = triggerId != null ? Triggers.FirstOrDefault(t => t.Id == triggerId) : null;
+        State source = _states[sourceId];
+        State destination = _states[destinationId];
+        Trigger? trigger = triggerId != null ? _triggers.FirstOrDefault(t => t.Id == triggerId) : null;
         Action? effect = effectId != null ? _pendingActions.GetValueOrDefault(effectId) : null;
-        Transitions.Add(new Transition(id, source, destination, trigger, guard, effect));
+        _transitions.Add(new Transition(id, source, destination, trigger, guard, effect));
     }
 
-    public void AddTrigger(Trigger trigger)
-    {
-        Triggers.Add(trigger);
-    }
+    // --- Querying the model ----------------------------------------------
 
-    public void AddState(State state)
+    public State? FindState(string id)
     {
-        States[state.Id] = state;
-        state.Parent?.AddChild(state);
+        return _states.GetValueOrDefault(id);
     }
 
     public List<State> GetRootStates()
     {
-        return States.Values.Where(s => s.Parent == null).ToList();
+        return _states.Values.Where(s => s.Parent == null).ToList();
     }
-    
+
     public State GetInitialState()
     {
-        return States.Values.First(s => s is InitialState);
+        return _states.Values.First(s => s is InitialState);
     }
 
-    /// <summary>
-    /// Read-only view of all transitions. Used by the validators so they can
-    /// inspect the diagram without being able to mutate the internal list.
-    /// </summary>
+    /// <summary>Read-only view of all transitions, so callers can inspect but not mutate them.</summary>
     public IReadOnlyList<Transition> GetTransitions()
     {
-        return Transitions;
+        return _transitions;
     }
 
-    /// <summary>
-    /// Read-only view of every state in the machine (at all nesting levels),
-    /// not just the root states.
-    /// </summary>
+    /// <summary>Read-only view of every state at all nesting levels, not just the roots.</summary>
     public IReadOnlyCollection<State> GetAllStates()
     {
-        return States.Values;
+        return _states.Values;
     }
 }

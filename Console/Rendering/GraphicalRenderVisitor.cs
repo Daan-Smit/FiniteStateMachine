@@ -25,18 +25,11 @@ public class GraphicalRenderVisitor : IFsmVisitor
             _states.AppendLine($"{Pad}{SafeId(s.Id)} : {action.ActionType} / {action.Description}");
     }
 
-    public void Visit(InitialState s)
-    {
-        // In PlantUML an initial state is the [*] pseudo-state, not a named
-        // state. Nothing is emitted here; the connecting transition renders
-        // the [*] symbol (see Visit(Transition) / NodeFor).
-    }
+    // Initial and final states are PlantUML's [*] pseudo-state, not named states,
+    // so they emit nothing here; the connecting transition renders [*] (see NodeFor).
+    public void Visit(InitialState s) { }
 
-    public void Visit(FinalState s)
-    {
-        // In PlantUML a final state is the [*] pseudo-state, not a named state.
-        // Nothing is emitted here; the connecting transition renders [*].
-    }
+    public void Visit(FinalState s) { }
 
     public void Visit(CompoundState s)
     {
@@ -61,17 +54,10 @@ public class GraphicalRenderVisitor : IFsmVisitor
         _transitions.AppendLine(arrow);
     }
 
-    /// <summary>
-    /// Maps a state to the PlantUML node it should be referenced by:
-    /// initial and final states become the [*] pseudo-state, everything else
-    /// uses its own safe id.
-    /// </summary>
+    /// <summary>Initial/final states map to the [*] pseudo-state; everything else to its safe id.</summary>
     private static string NodeFor(State state) =>
         state is InitialState or FinalState ? "[*]" : SafeId(state.Id);
 
-    /// <summary>
-    /// Returns the complete PlantUML source for the diagram visited so far.
-    /// </summary>
     public string GetResult()
     {
         var sb = new StringBuilder();

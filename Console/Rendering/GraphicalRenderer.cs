@@ -28,8 +28,7 @@ public class GraphicalRenderer : IDiagramRenderer
         var visitor = new GraphicalRenderVisitor();
         element.Accept(visitor);
 
-        // For a state, also include the transitions touching it (and any
-        // substates, handled by the visitor itself for a compound state).
+        // For a state, also draw the transitions touching it.
         if (element is Model.States.State state)
             foreach (var transition in fsm.GetTransitions())
                 if (transition.Source == state || transition.Destination == state)

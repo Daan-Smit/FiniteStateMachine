@@ -7,6 +7,9 @@ namespace Fsm.Model.Building;
 
 public class FsmBuilder : IFsmBuilder
 {
+    // Marker used in the file format to indicate a state has no parent.
+    private const string NoParent = "_";
+
     private Fsm _fsm = new Fsm();
 
     public void Reset()
@@ -21,7 +24,7 @@ public class FsmBuilder : IFsmBuilder
 
     public void AddState(string id, string parentId, string name, string stateType)
     {
-        CompoundState? parent = parentId == "_" ? null : (CompoundState)_fsm.FindState(parentId);
+        CompoundState? parent = parentId == NoParent ? null : (CompoundState?)_fsm.FindState(parentId);
         State state = StateFactory.Create(id, name, stateType, parent);
         _fsm.AddState(state);
     }

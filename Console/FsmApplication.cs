@@ -25,10 +25,7 @@ public class FsmApplication
         _currentFactory = factories.Values.First();
     }
 
-    /// <summary>
-    /// Switches the active user interface to the factory registered under
-    /// <paramref name="key"/> (e.g. "console" or "graphical").
-    /// </summary>
+    /// <summary>Switches the active UI to the factory registered under <paramref name="key"/>.</summary>
     public void SetUserInterface(string key)
     {
         if (!_factories.TryGetValue(key, out var factory))
@@ -37,9 +34,6 @@ public class FsmApplication
         _currentFactory = factory;
     }
 
-    /// <summary>
-    /// Renders the FSM using the renderer produced by the active factory.
-    /// </summary>
     public void Render()
     {
         IDiagramRenderer renderer = _currentFactory.CreateDiagramRenderer();
@@ -47,9 +41,8 @@ public class FsmApplication
     }
 
     /// <summary>
-    /// Renders just one part of the diagram: the state with the given id
-    /// (together with the transitions touching it) or the transition with that
-    /// id. Lets the user select and draw a single element in isolation.
+    /// Renders a single element in isolation: a state (with the transitions
+    /// touching it) or a transition. Supports the "draw a selected part" use case.
     /// </summary>
     public void RenderPart(string id)
     {
@@ -67,9 +60,8 @@ public class FsmApplication
     }
 
     /// <summary>
-    /// Simple interactive loop. Reads commands via the active factory's input
-    /// handler and reacts to them. A command is a verb with an optional
-    /// argument; only the verb is case-insensitive so state ids keep their case.
+    /// Interactive loop. A command is a verb plus optional argument; only the
+    /// verb is lower-cased so state ids keep their original case.
     /// </summary>
     public void Run()
     {
